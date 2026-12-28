@@ -5,10 +5,12 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 
-MODEL_PATH = Path(__file__).with_name("rf_model.pkl")
+MODEL_PATH = Path(__file__).resolve().parent / "models" / "rf_model.pkl"
 
 with MODEL_PATH.open("rb") as file:
     model = pickle.load(file)
+
+print(f"Model loaded from {MODEL_PATH}")
 
 app = FastAPI()
 
